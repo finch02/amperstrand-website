@@ -103,6 +103,68 @@ window.AMPERSTRAND_SEASON = {
   // konkreter Termin in events-data.js steht). false = nichts geplant.
   winterEvents: true,
 };
+/* ---------------------------------------------------------------------------
+   ADVENT / WINTERBETRIEB — alle Werte für den Advent-Ausschank an EINER Stelle.
+   Startseite (Hero-Text, Advent-Sektion, Marquee, Schnee/Weihnachtsmann) liest
+   nur von hier. Nach `to` fällt die Seite automatisch auf die normale
+   Winterpausen-Logik (AMPERSTRAND_SEASON) zurück.
+   - weekends: jeweils der FREITAG eines Fr–So-Wochenendes (ISO)
+   - hours:    Öffnungszeiten je Wochentag (Text, wie er auf der Seite steht)
+   - menu:     Name · Detail · Preis (ohne Pfand!) — Pfand steht separat (deposit)
+   - decoFrom/decoTo: Zeitraum für Schneefall, Weihnachtsmann, Lichterkette
+   - enabled: false = Advent-Inhalte komplett aus
+   --------------------------------------------------------------------------- */
+window.AMPERSTRAND_WINTER = {
+  enabled: true,
+  from: '2026-11-30',          // ab hier erscheinen Hero-Hinweis & Advent-Sektion
+  to: '2026-12-20',            // letzter Ausschanktag (danach automatisch aus)
+  weekends: ['2026-12-04', '2026-12-11', '2026-12-18'],
+  hours: { fr: '16–21 Uhr', sa: '15–21 Uhr', so: '15–21 Uhr' },
+  hoursShort: 'Fr 16–21 · Sa/So 15–21 Uhr',
+  menu: [
+    { name: 'Glühwein rot',    detail: '0,2 l',                         price: '4,80' },
+    { name: 'mit Schuss',      detail: 'Amaretto oder Rum',             price: '+1,50' },
+    { name: 'Kinderpunsch',    detail: '0,2 l · alkoholfrei',           price: '3,80' },
+    { name: 'Hot kukki',       detail: 'heiß aus der Flasche · wechselnde Sorten', price: '7,00' },
+  ],
+  menuExtra: 'Dazu Flaschenbier & Softdrinks.',
+  deposit: '3,00',             // Tassenpfand — wird immer getrennt ausgewiesen
+  tuerchen: {
+    name: 'Aumühler Adventstürchen',
+    when: '1.–23. Dezember · täglich 18 Uhr',
+    url: 'https://www.kreativquartier.fuerstenfeldbruck.de/events',
+  },
+  decoFrom: '2026-12-01',
+  decoTo: '2027-01-06',
+};
+window.isAdventWindow = function(d = new Date()) {
+  const w = window.AMPERSTRAND_WINTER;
+  if (!w || !w.enabled) return false;
+  const day = new Date(d); day.setHours(0,0,0,0);
+  return day >= new Date(w.from + 'T00:00:00') && day <= new Date(w.to + 'T00:00:00');
+};
+// Nächstes (oder laufendes) Advent-Wochenende: { fr, so, label: 'Fr 04.12.', running }
+window.adventNextWeekend = function(d = new Date()) {
+  const w = window.AMPERSTRAND_WINTER;
+  if (!w || !w.enabled) return null;
+  const day = new Date(d); day.setHours(0,0,0,0);
+  for (const f of w.weekends) {
+    const fr = new Date(f + 'T00:00:00');
+    const so = new Date(fr); so.setDate(fr.getDate() + 2);
+    if (so >= day) {
+      const p = n => String(n).padStart(2, '0');
+      return { fr, so, label: 'Fr ' + p(fr.getDate()) + '.' + p(fr.getMonth() + 1) + '.', running: fr <= day };
+    }
+  }
+  return null;
+};
+window.isDecoWindow = function(d = new Date()) {
+  const w = window.AMPERSTRAND_WINTER;
+  if (!w || !w.enabled) return false;
+  const day = new Date(d); day.setHours(0,0,0,0);
+  return day >= new Date(w.decoFrom + 'T00:00:00') && day <= new Date(w.decoTo + 'T00:00:00');
+};
+
 window.isOffseason = function(d = new Date()) {
   const c = window.AMPERSTRAND_SEASON;
   const day = new Date(d); day.setHours(0,0,0,0);

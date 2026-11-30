@@ -631,6 +631,58 @@
   .divider-wave { height: 80px; background: var(--paper); }
   .divider-wave svg { width: 100%; height: 100%; display: block; }
 
+
+  /* ================= ADVENT (Werte: AMPERSTRAND_WINTER in shared.js) ================= */
+  .hero-inner { position: relative; z-index: 2; }
+  .xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .xmas-sleigh { position: absolute; top: 18vh; left: 0; width: clamp(130px, 14vw, 190px); height: auto; pointer-events: none; z-index: 1; opacity: 0; will-change: transform; }
+  .xmas-sleigh.fly { animation: sleighFly 16s linear forwards; }
+  @keyframes sleighFly {
+    0%   { transform: translate(-220px, 30px) rotate(-4deg); opacity: 0; }
+    6%   { opacity: .9; }
+    50%  { transform: translate(calc(50vw - 80px), -18px) rotate(-6deg); }
+    94%  { opacity: .9; }
+    100% { transform: translate(calc(100vw + 40px), 10px) rotate(-3deg); opacity: 0; }
+  }
+  @media (max-width: 820px) { .xmas-sleigh { top: 92px; } .xmas-sleigh.fly { animation-duration: 11s; } }
+  @media (prefers-reduced-motion: reduce) { .xmas-sleigh { display: none; } }
+
+  .advent { background: var(--paper-2); padding: 110px var(--gutter) 100px; position: relative; overflow: hidden; }
+  .advent .wrap { max-width: var(--max); margin: 0 auto; }
+  .advent .section-head { margin-bottom: 48px; }
+  .advent h2 .hand { font-family: var(--font-hand); font-weight: 500; font-size: .9em; display: inline-block; transform: rotate(-2deg); }
+  .advent-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+  .advent-card { border-radius: 24px; padding: 32px; }
+  .advent-card.ink { background: var(--ink); color: var(--paper); }
+  .advent-card.yel { background: var(--yellow); color: var(--ink); }
+  .advent-card.paper { background: var(--paper); color: var(--ink); border: 1px solid rgba(10,10,10,.08); }
+  .advent-card .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: 18px; display: block; }
+  .advent-dates { list-style: none; margin: 0; padding: 0; }
+  .advent-dates li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(250,250,247,.14); font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -.01em; }
+  .advent-dates li:last-child { border-bottom: 0; }
+  .advent-dates li.past { opacity: .35; text-decoration: line-through; }
+  .advent-dates li .n { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+  .advent-hours { margin-top: 18px; font-size: 15px; line-height: 1.6; opacity: .8; }
+  .advent-menu .item { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; font-size: 17px; }
+  .advent-menu .item .nm { font-weight: 600; }
+  .advent-menu .item .dt { opacity: .6; font-size: 14px; }
+  .advent-menu .item .dots { flex: 1; border-bottom: 1px dotted rgba(10,10,10,.35); transform: translateY(-4px); min-width: 16px; }
+  .advent-menu .item .pr { font-family: var(--font-mono); font-weight: 500; }
+  .advent-menu .foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(10,10,10,.15); font-size: 14px; line-height: 1.55; }
+  .advent-menu .foot strong { font-weight: 600; }
+  .advent-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .advent-card h3 { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; margin: 0 0 10px; line-height: 1.15; }
+  .advent-card p { margin: 0; line-height: 1.55; opacity: .85; }
+  .advent-card a.lnk { display: inline-block; margin-top: 16px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+  @media (max-width: 820px) {
+    .advent { padding: 80px var(--gutter) 70px; }
+    .advent-grid, .advent-row { grid-template-columns: 1fr; }
+    .advent-card { padding: 24px; border-radius: 20px; }
+    .advent-menu .item { flex-wrap: wrap; }
+    .advent-dates li { flex-direction: column; gap: 4px; }
+    .advent-dates li > span:first-child { white-space: nowrap; }
+    .advent-menu .item .dt { order: 4; flex-basis: 100%; margin-top: -4px; }
+  }
 </style>
 </head>
 <body data-page="home" data-tone="yellow">
@@ -638,6 +690,35 @@
 
 <!-- HERO -->
 <section class="hero" data-screen-label="01 Hero">
+  <!-- Advent-Deko: nur im Deko-Fenster aktiv (shared.js), sonst entfernt -->
+  <canvas class="xmas-snow" data-xmas aria-hidden="true"></canvas>
+  <svg class="xmas-sleigh" data-xmas viewBox="0 0 200 80" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rentier -->
+    <path d="M14 40 q10 -6 24 -2 q6 2 8 -4" />
+    <path d="M44 34 q4 -6 10 -6 l3 3 l-4 3 q-3 1 -6 3" />
+    <path d="M52 28 l-3 -9 M51 22 l-5 -2 M50 19 l2 -5 M55 27 l2 -9 M56 21 l4 -3" />
+    <path d="M18 40 l-6 9 M22 41 l-2 10 M36 40 l4 9 M40 39 l6 8" />
+    <path d="M14 40 q-5 -1 -8 2" />
+    <path d="M16 41 q12 7 26 -1" />
+    <circle cx="57" cy="31.5" r="1.2" fill="#0a0a0a" stroke="none" />
+    <!-- Zügel -->
+    <path d="M42 37 Q 80 30 112 40" stroke-width="1" opacity=".7" />
+    <!-- Schlitten -->
+    <path d="M104 44 h52 q10 0 12 -10 l2 -8" />
+    <path d="M100 58 h66 q10 0 12 -6" />
+    <path d="M110 44 v14 M150 44 v14" />
+    <path d="M104 44 q-6 -8 0 -12 h10" />
+    <!-- Geschenkesack -->
+    <path d="M150 34 q-2 -14 8 -16 q10 2 8 16" />
+    <path d="M154 20 l4 -4 l4 4" />
+    <!-- Weihnachtsmann -->
+    <circle cx="128" cy="28" r="9" />
+    <path d="M122 23 q6 -14 18 -10 l2 4" />
+    <circle cx="143" cy="18.5" r="2" />
+    <path d="M121 32 q7 8 14 0" />
+    <path d="M118 44 q0 -8 10 -8 q10 0 10 8" />
+  </svg>
+
   <div class="hero-inner">
     <div class="hero-eyebrow reveal">
       <span class="line"></span>
@@ -706,6 +787,11 @@
     <span>Augustiner Hell&nbsp;·&nbsp;Aperol Spritz&nbsp;·&nbsp;Gösser Radler&nbsp;·&nbsp;Wildberry Lillet&nbsp;<span class="sep">✦</span>&nbsp;fritz-kola&nbsp;·&nbsp;Weinschorle Rosé&nbsp;·&nbsp;Salitos Tequila&nbsp;<span class="sep">✦</span>&nbsp;Kesselnüsse Paprika&nbsp;·&nbsp;Erdnüsse&nbsp;·&nbsp;Chips&nbsp;<span class="sep">✦</span>&nbsp;kukki Cocktails&nbsp;·&nbsp;Paulaner Spezi&nbsp;<span class="sep">✦</span>&nbsp;</span>
   </div>
 </section>
+
+
+<!-- ADVENT · wird nur im Advent-Fenster eingeblendet und komplett aus
+     window.AMPERSTRAND_WINTER (assets/shared.js) befüllt. -->
+<section class="advent" id="advent" data-advent hidden aria-labelledby="advent-h"></section>
 
 <!-- TEASER GRID -->
 <section class="teasers">
@@ -880,8 +966,8 @@
 
 <div data-mount-footer></div>
 
-<script src="assets/events-data.js?v=3"></script>
-<script src="assets/shared.js?v=24"></script>
+<script src="assets/events-data.js?v=4"></script>
+<script src="assets/shared.js?v=25"></script>
 <script>
   /* Winterpause: Hero sagt direkt, dass Saisonende ist und wann's weitergeht.
      Daten kommen aus window.AMPERSTRAND_SEASON in shared.js. */
@@ -896,7 +982,7 @@
     const today = new Date(); today.setHours(0,0,0,0);
     const next = (window.AMPERSTRAND_EVENTS || [])
       .map(e => ({ ...e, d: new Date(e.date + 'T00:00:00') }))
-      .filter(e => e.d.getTime() >= today.getTime())
+      .filter(e => (e.until ? new Date(e.until + 'T00:00:00') : e.d).getTime() >= today.getTime())
       .sort((a, b) => a.d - b.d)[0];
     let line2 = '';
     if (next) {
@@ -906,10 +992,152 @@
     } else if (c.winterEvents) {
       line2 = 'Auch diesen Winter haben wir noch <a href="events.html" style="color:inherit;text-underline-offset:3px">das ein oder andere Event</a> geplant — Infos folgen bald.';
     }
+    // Advent-Fenster (AMPERSTRAND_WINTER in shared.js): Hero kündigt den
+    // Glühwein-Ausschank an, die Saisonpause bleibt als zweite Zeile stehen.
+    if (window.isAdventWindow && window.isAdventWindow() && window.adventNextWeekend) {
+      const nw = window.adventNextWeekend();
+      if (nw) {
+        const lead = nw.running ? 'Jetzt' : 'Ab ' + nw.label;
+        if (sub) sub.innerHTML = '<strong style="font-weight:600">Advent am Amperstrand.</strong> ' + lead + ' jedes Adventswochenende Glühwein,<br>Kinderpunsch &amp; Feuerschalen — zum <a href="#advent" style="color:inherit;text-underline-offset:3px">Adventstürchen nebenan</a>.<br><span style="opacity:.7">Sonst Saisonpause — die Bar öffnet wieder ' + c.nextLabel + ' ' + year + '.</span>';
+        const season = document.querySelector('[data-hero-season]');
+        if (season) season.textContent = 'Advent · ' + window.AMPERSTRAND_WINTER.hoursShort;
+        document.documentElement.classList.add('is-offseason');
+        return;
+      }
+    }
     if (sub) sub.innerHTML = '<strong style="font-weight:600">Saisonpause.</strong> Danke für den Sommer — die Bar öffnet wieder ' + c.nextLabel + ' ' + year + '.' + (line2 ? '<br>' + line2 : '');
     const season = document.querySelector('[data-hero-season]');
     if (season) season.textContent = 'Winterpause · Saison ' + year + ' ab ' + c.nextLabel;
     document.documentElement.classList.add('is-offseason');
+  })();
+</script>
+
+<script>
+  /* ================= ADVENT ================= 
+     Alles kommt aus window.AMPERSTRAND_WINTER (assets/shared.js). */
+  (function advent(){
+    const W = window.AMPERSTRAND_WINTER;
+    if (!W || !window.isAdventWindow || !window.isAdventWindow()) return;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const fmt = d => String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.';
+    const weekends = W.weekends.map((f, i) => {
+      const fr = new Date(f + 'T00:00:00');
+      const so = new Date(fr); so.setDate(fr.getDate() + 2);
+      return { i, fr, so, label: 'Fr ' + fmt(fr) };
+    });
+
+    // --- Marquee auf Wintergetränke ---
+    const row = document.querySelector('.strip-row');
+    if (row) {
+      const sep = '&nbsp;<span class="sep">✦</span>&nbsp;';
+      const txt = 'Glühwein rot&nbsp;·&nbsp;mit Schuss&nbsp;·&nbsp;Kinderpunsch' + sep +
+                  'Hot kukki' + sep + 'Feuerschalen&nbsp;·&nbsp;Lichter&nbsp;·&nbsp;Amper' + sep +
+                  'Adventstürchen nebenan um 18 Uhr' + sep;
+      row.innerHTML = '<span>' + txt + '</span><span>' + txt + '</span>';
+    }
+
+    // --- Sektion ---
+    const sec = document.querySelector('[data-advent]');
+    if (!sec) return;
+    const dates = weekends.map(w => {
+      const past = w.so.getTime() < today.getTime();
+      const now = !past && w.fr.getTime() <= today.getTime();
+      return '<li class="' + (past ? 'past' : '') + '"><span>' + fmt(w.fr) + ' – ' + fmt(w.so) + '</span><span class="n">' +
+        (now ? 'jetzt · ' : '') + (w.i + 1) + '. Wochenende</span></li>';
+    }).join('');
+    const menu = W.menu.map(m =>
+      '<div class="item"><span class="nm">' + esc(m.name) + '</span><span class="dt">' + esc(m.detail) + '</span><span class="dots"></span><span class="pr">' + esc(m.price) + '</span></div>'
+    ).join('');
+    const h = W.hours;
+    sec.innerHTML = `
+      <div class="wrap">
+        <div class="section-head reveal in">
+          <span class="eyebrow">§ Advent · Fr–So</span>
+          <h2 id="advent-h">Glühwein am Wasser. <span class="hand">Feuer an.</span></h2>
+          <p class="lead">Die Bar macht Winterpause — an den Adventswochenenden sind wir trotzdem da: mit Glühwein, Kinderpunsch und Feuerschalen zum Aufwärmen, direkt neben dem ${esc(W.tuerchen.name)}.</p>
+        </div>
+        <div class="advent-grid">
+          <div class="advent-card ink">
+            <span class="k">Termine 2026</span>
+            <ul class="advent-dates">${dates}</ul>
+            <div class="advent-hours">Freitag ${esc(h.fr)} · Samstag ${esc(h.sa)} · Sonntag ${esc(h.so)}</div>
+          </div>
+          <div class="advent-card yel advent-menu">
+            <span class="k">Heiß &amp; flüssig</span>
+            ${menu}
+            <div class="foot">Alle Heißgetränke zzgl. <strong>${esc(W.deposit)} € Tassenpfand</strong> — gibt's bei Rückgabe der Tasse zurück. ${esc(W.menuExtra)}</div>
+          </div>
+        </div>
+        <div class="advent-row">
+          <div class="advent-card paper">
+            <span class="k">Nebenan · ${esc(W.tuerchen.when)}</span>
+            <h3>Zum Adventstürchen rüber.</h3>
+            <p>Jeden Abend um 18 Uhr öffnet in der Werkstatt im Kreativquartier ein neues Türchen — mit Musik, Lesung oder Mitmach-Aktion. Wir sind an den Wochenenden gleich daneben, mit was Warmem für davor und danach.</p>
+            <a class="lnk" href="${esc(W.tuerchen.url)}" target="_blank" rel="noopener">Programm des Adventstürchens →</a>
+          </div>
+          <div class="advent-card paper">
+            <span class="k">Feuerschalen · Lichter · Amper</span>
+            <h3>Warm anziehen, den Rest machen wir.</h3>
+            <p>Feuerschalen zum Händewärmen, Lichter überm Strand und der Fluss nebenan. Bei Sturm oder Dauerregen sagen wir kurzfristig ab — das steht dann zuerst im WhatsApp-Channel.</p>
+            <a class="lnk" href="https://whatsapp.com/channel/0029VbCyio0F1YlMoRsNtL2F" target="_blank" rel="noopener">WhatsApp-Channel folgen →</a>
+          </div>
+        </div>
+      </div>`;
+    sec.hidden = false;
+  })();
+
+  /* Schnee + Weihnachtsmann im Hero — nur im Deko-Fenster, dezent.
+     prefers-reduced-motion: keine Bewegung. Läuft nur, wenn Hero sichtbar & Tab aktiv. */
+  (function xmasDeco(){
+    const els = document.querySelectorAll('[data-xmas]');
+    const on = window.isDecoWindow && window.isDecoWindow();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!on || reduce) { els.forEach(e => e.remove()); return; }
+    const hero = document.querySelector('.hero');
+    const cv = document.querySelector('canvas.xmas-snow');
+    const sleigh = document.querySelector('svg.xmas-sleigh');
+    if (!hero || !cv) return;
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], raf = 0, visible = true;
+    const resize = () => {
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.round(Math.min(46, Math.max(18, W / 32)));
+      flakes = Array.from({ length: n }, () => mk(true));
+    };
+    const mk = (init) => ({
+      x: Math.random() * W, y: init ? Math.random() * H : -6,
+      r: 1 + Math.random() * 2.2, vy: 0.25 + Math.random() * 0.45,
+      ph: Math.random() * 6.28, sw: 0.3 + Math.random() * 0.5, a: 0.55 + Math.random() * 0.4,
+    });
+    const tick = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.vy; f.ph += 0.01; f.x += Math.sin(f.ph) * f.sw * 0.4;
+        if (f.y > H + 6) Object.assign(f, mk(false));
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    resize(); start();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(hero);
+    }
+    // Weihnachtsmann: einmal kurz nach dem Laden, dann alle ~40 s
+    if (sleigh) {
+      const fly = () => {
+        if (document.hidden || !visible) return;
+        sleigh.classList.remove('fly'); void sleigh.getBoundingClientRect(); sleigh.classList.add('fly');
+      };
+      setTimeout(fly, 2500);
+      setInterval(fly, 40000);
+    }
   })();
 </script>
 <script>
@@ -950,7 +1178,7 @@
     const today = new Date(); today.setHours(0,0,0,0);
     const upcoming = data
       .map(e => ({ ...e, d: new Date(e.date + 'T00:00:00') }))
-      .filter(e => e.d.getTime() >= today.getTime())
+      .filter(e => (e.until ? new Date(e.until + 'T00:00:00') : e.d).getTime() >= today.getTime())
       .sort((a, b) => a.d - b.d);
 
     if (!upcoming.length) {

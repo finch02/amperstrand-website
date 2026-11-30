@@ -14,6 +14,8 @@
      tags    Array, erscheint als Pills
      size    lg | md | sm     bg: yel | ink | paper | deep
      status  active | out | off   (gruener/gelber/roter Punkt)
+     until   optional ISO-Datum: mehrtägiges Event bleibt bis einschließlich
+             diesem Tag unter „Upcoming“ (z. B. Fr–So-Wochenende)
      signup  optional: URL zu einem Anmeldeformular. Gesetzt =>
              Karte zeigt "Anmeldung ->" und im Overlay erscheint ein CTA-Button.
    --------------------------------------------------------------------------- */
@@ -23,6 +25,43 @@
 window.AMPERSTRAND_KO_PLAN_LAST = '2026-07-19';
 
 window.AMPERSTRAND_EVENTS = [
+  // ---- Advent 2026 (Werte siehe AMPERSTRAND_WINTER in shared.js) ----
+  {
+    date: '2026-12-04',
+    until: '2026-12-06',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
+    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    title: 'Glühwein am Amperstrand.',
+    desc: 'Fr–So am Wasser: Glühwein, Kinderpunsch und Hot kukki, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach. Zzgl. 3,00 € Tassenpfand.',
+    tags: ['Advent', 'Glühwein', 'Feuerschalen'],
+    location: 'Amperstrand',
+    status: 'active',
+    size: 'md',
+    bg: 'ink',
+  },
+  {
+    date: '2026-12-11',
+    until: '2026-12-13',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
+    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    title: 'Glühwein am Amperstrand.',
+    desc: 'Fr–So am Wasser: Glühwein, Kinderpunsch und Hot kukki, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach. Zzgl. 3,00 € Tassenpfand.',
+    tags: ['Advent', 'Glühwein', 'Feuerschalen'],
+    location: 'Amperstrand',
+    status: 'active',
+    size: 'md',
+    bg: 'yel',
+  },
+  {
+    date: '2026-12-18',
+    until: '2026-12-20',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
+    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    title: 'Glühwein am Amperstrand.',
+    desc: 'Fr–So am Wasser: Glühwein, Kinderpunsch und Hot kukki, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach. Zzgl. 3,00 € Tassenpfand.',
+    tags: ['Advent', 'Glühwein', 'Feuerschalen'],
+    location: 'Amperstrand',
+    status: 'active',
+    size: 'md',
+    bg: 'paper',
+  },
   // ---- Restsaison 2026 ----
   {
     date: '2026-08-14',
