@@ -122,10 +122,11 @@ window.AMPERSTRAND_WINTER = {
   hours: { fr: '16–21 Uhr', sa: '15–21 Uhr', so: '15–21 Uhr' },
   hoursShort: 'Fr 16–21 · Sa/So 15–21 Uhr',
   menu: [
-    { name: 'Glühwein rot',    detail: '0,2 l',                         price: '4,80' },
-    { name: 'mit Schuss',      detail: 'Amaretto oder Rum',             price: '+1,50' },
-    { name: 'Kinderpunsch',    detail: '0,2 l · alkoholfrei',           price: '3,80' },
-    { name: 'Hot kukki',       detail: 'heiß aus der Flasche · wechselnde Sorten', price: '7,00' },
+    { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,80' },
+    { name: 'Glühwein weiß',    detail: '0,2 l',                         price: '4,80' },
+    { name: 'mit Schuss',       detail: 'Amaretto',                      price: '+1,50' },
+    { name: 'Apfel-Amaretto', detail: '0,2 l · heißer Apfelsaft, 2 cl Amaretto', price: '4,80' },
+    { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,80' },
   ],
   menuExtra: 'Dazu Flaschenbier & Softdrinks.',
   deposit: '3,00',             // Tassenpfand — wird immer getrennt ausgewiesen
