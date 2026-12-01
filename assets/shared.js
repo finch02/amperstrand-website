@@ -123,9 +123,7 @@ window.AMPERSTRAND_WINTER = {
   hoursShort: 'Fr 16–21 · Sa/So 15–21 Uhr',
   menu: [
     { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,80' },
-    { name: 'Glühwein weiß',    detail: '0,2 l',                         price: '4,80' },
     { name: 'mit Schuss',       detail: 'Amaretto',                      price: '+1,50' },
-    { name: 'Apfel-Amaretto', detail: '0,2 l · heißer Apfelsaft, 2 cl Amaretto', price: '4,80' },
     { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,80' },
   ],
   menuExtra: 'Dazu Flaschenbier & Softdrinks.',
