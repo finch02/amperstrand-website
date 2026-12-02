@@ -29,7 +29,7 @@ window.AMPERSTRAND_EVENTS = [
   {
     date: '2026-12-04',
     until: '2026-12-06',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
-    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    when: 'Fr–So · 17:30–20 Uhr',
     title: 'Glühwein am Amperstrand.',
     desc: 'Fr–So am Wasser: Glühwein und Kinderpunsch, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach.',
     tags: ['Advent', 'Glühwein', 'Feuerschalen'],
@@ -41,7 +41,7 @@ window.AMPERSTRAND_EVENTS = [
   {
     date: '2026-12-11',
     until: '2026-12-13',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
-    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    when: 'Fr–So · 17:30–20 Uhr',
     title: 'Glühwein am Amperstrand.',
     desc: 'Fr–So am Wasser: Glühwein und Kinderpunsch, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach.',
     tags: ['Advent', 'Glühwein', 'Feuerschalen'],
@@ -53,7 +53,7 @@ window.AMPERSTRAND_EVENTS = [
   {
     date: '2026-12-18',
     until: '2026-12-20',   // Sonntag — Karte bleibt bis dahin unter „Upcoming“
-    when: 'Fr 16–21 · Sa/So 15–21 Uhr',
+    when: 'Fr–So · 17:30–20 Uhr',
     title: 'Glühwein am Amperstrand.',
     desc: 'Fr–So am Wasser: Glühwein und Kinderpunsch, dazu Feuerschalen zum Aufwärmen. Um 18 Uhr öffnet nebenan das Aumühler Adventstürchen — ideal für einen Becher davor oder danach.',
     tags: ['Advent', 'Glühwein', 'Feuerschalen'],

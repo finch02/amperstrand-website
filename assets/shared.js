@@ -119,8 +119,9 @@ window.AMPERSTRAND_WINTER = {
   from: '2026-11-30',          // ab hier erscheinen Hero-Hinweis & Advent-Sektion
   to: '2026-12-20',            // letzter Ausschanktag (danach automatisch aus)
   weekends: ['2026-12-04', '2026-12-11', '2026-12-18'],
-  hours: { fr: '16–21 Uhr', sa: '15–21 Uhr', so: '15–21 Uhr' },
-  hoursShort: 'Fr 16–21 · Sa/So 15–21 Uhr',
+  hours: { fr: '17:30–20 Uhr', sa: '17:30–20 Uhr', so: '17:30–20 Uhr' },
+  hoursShort: 'Fr–So 17:30–20 Uhr',
+  dayHours: { open: '17:30', close: '20:00' },  // gilt für die Ampel an Advent-Tagen, solange das Sheet keine Notiz hat
   menu: [
     { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,80' },
     { name: 'mit Schuss',       detail: 'Amaretto',                      price: '+1,50' },
@@ -235,7 +236,10 @@ window.AMPERSTRAND_HOURS = {
   6: { open: '15:00', close: '22:00' },
 };
 
-function getStandardHours(dow) {
+function getStandardHours(dow, date) {
+  // Im Advent-Fenster gelten die Aktionszeiten statt der Sommer-Standardzeiten.
+  const W = window.AMPERSTRAND_WINTER;
+  if (date && W && W.dayHours && window.isAdventWindow && window.isAdventWindow(date)) return W.dayHours;
   return window.AMPERSTRAND_HOURS[dow] || null;
 }
 
@@ -302,7 +306,7 @@ function fmtCountdown(min) {
 function resolveOpenStateNow(now, row) {
   const dow = (now.getDay() + 6) % 7;
   const hours = parseHoursFromNote(row && row.note)
-             || getStandardHours(dow)
+             || getStandardHours(dow, now)
              || { open: '15:00', close: '22:00' };
   const openMin  = timeStrToMin(hours.open);
   const closeMin = timeStrToMin(hours.close);

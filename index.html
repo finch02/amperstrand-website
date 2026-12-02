@@ -1096,7 +1096,7 @@
         <div class="section-head reveal in">
           <span class="eyebrow">§ Advent · Fr–So</span>
           <h2 id="advent-h">Glühwein am Wasser. <span class="hand">Feuer an.</span></h2>
-          <p class="lead">Die Bar macht Winterpause — an den Adventswochenenden sind wir trotzdem da: mit Glühwein, Kinderpunsch und Feuerschalen zum Aufwärmen, direkt neben dem ${esc(W.tuerchen.name)}.</p>
+          <p class="lead">Nebenan im Kreativquartier geht im Dezember jeden Abend um 18 Uhr ein Türchen auf. An den Adventswochenenden sind wir mit dabei: mit Glühwein, Kinderpunsch und Feuerschalen zum Aufwärmen, rund ums ${esc(W.tuerchen.name)}.</p>
         </div>
         <div class="advent-grid">
           <div class="advent-card ink">
@@ -1286,7 +1286,7 @@
     function hoursText(o) {
       const dow = (o.dateObj.getDay() + 6) % 7; // Mo=0
       const h = (o.fromSheet && window.parseHoursFromNote ? window.parseHoursFromNote(o.sub) : null)
-             || (window.getStandardHours ? window.getStandardHours(dow) : null);
+             || (window.getStandardHours ? window.getStandardHours(dow, o.dateObj) : null);
       return h ? `${h.open} – ${h.close}` : null;
     }
 
