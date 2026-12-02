@@ -123,7 +123,7 @@ window.AMPERSTRAND_WINTER = {
   hoursShort: 'Fr–So 17:30–20 Uhr',
   dayHours: { open: '17:30', close: '20:00' },  // gilt für die Ampel an Advent-Tagen, solange das Sheet keine Notiz hat
   menu: [
-    { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,80' },
+    { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,50' },
     { name: 'mit Schuss',       detail: 'Amaretto',                      price: '+1,50' },
     { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,50' },
   ],
