@@ -124,7 +124,7 @@ window.AMPERSTRAND_WINTER = {
   menu: [
     { name: 'Glühwein rot',     detail: '0,2 l',                         price: '4,80' },
     { name: 'mit Schuss',       detail: 'Amaretto',                      price: '+1,50' },
-    { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,80' },
+    { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,50' },
   ],
   menuExtra: 'Dazu Flaschenbier & Softdrinks.',
   deposit: '',                 // Tassenpfand in €, z. B. '3,00' — leer = Einwegbecher, kein Pfand
