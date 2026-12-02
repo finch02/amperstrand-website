@@ -127,7 +127,7 @@ window.AMPERSTRAND_WINTER = {
     { name: 'Kinderpunsch',     detail: '0,2 l · alkoholfrei',           price: '3,80' },
   ],
   menuExtra: 'Dazu Flaschenbier & Softdrinks.',
-  deposit: '3,00',             // Tassenpfand — wird immer getrennt ausgewiesen
+  deposit: '',                 // Tassenpfand in €, z. B. '3,00' — leer = Einwegbecher, kein Pfand
   tuerchen: {
     name: 'Aumühler Adventstürchen',
     when: '1.–23. Dezember · täglich 18 Uhr',
