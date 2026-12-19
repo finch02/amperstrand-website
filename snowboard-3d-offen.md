@@ -94,8 +94,9 @@ angekreuzt — nur „Fahrer zu klobig" ist bearbeitet:
   gleichmäßig auf. Nie überarbeitet worden.
 - **Berge zu flach.** Teilweise verbessert (Dunstverlauf, Tiefenversatz), laut
   Nutzer weiterhin nicht genug.
-- **Funpark sieht nicht gut aus.** Kicker sind reine Terrain-Ausbeulungen ohne
-  erkennbare Kante, ohne Anlauf-Markierung, ohne Knuckle.
+- ~~**Funpark sieht nicht gut aus.**~~ *Erledigt (12/2026):* jede Absprungkante
+  trägt eine orange Kantenlinie plus zwei Stangen mit Wimpeln (`updateKickMarks`,
+  Pool nach dem Muster der Renntore). Offen bleibt nur noch ein echter Knuckle.
 
 ## 9. Streckenvariabilität
 
@@ -143,6 +144,13 @@ angekreuzt — nur „Fahrer zu klobig" ist bearbeitet:
 ---
 
 # Zuletzt behoben (nicht erneut anfassen)
+
+- **Stolperer-Fairness (12/2026):** Ein Stolperer war praktisch immer tödlich —
+  Tempo ×0,45 **und** Fangdistanz-Verengung zugleich, dazu löste dasselbe
+  Hindernis jeden Frame erneut aus (zweiter Treffer gemessen 1 m nach dem
+  ersten). Jetzt: Mindesttempo 8 m/s nach dem Stolperer, 1,6 s `schutzT`
+  (durchs Hindernis hindurch), weitere Treffer binnen 2,5 s kosten nur Tempo.
+  Die Zwei-Fehler-Regel im 15-s-Fenster bleibt — sie ist Design.
 
 - Kopf war dauerhaft 120° zurückgedreht — Angst-Pose wirkte auch außerhalb des
   Intros voll.
