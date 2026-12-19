@@ -1923,6 +1923,68 @@ function judgeGates(d, x) {
 }
 
 /* ==========================================================================
+   KICKER-MARKIERUNG — Kantenlinie und Stangen, wie im echten Snowpark
+   Die Kicker waren reine Terrain-Ausbeulungen: ohne Kantenlinie war weder der
+   Absprungpunkt noch die Breite zu erkennen, und aus der Anfahrt las sich die
+   Rampe als gewoehnlicher Huegel. Eine orangefarbene Linie quer ueber die
+   Kante plus zwei Stangen mit Wimpeln daneben — mehr braucht es nicht, genau
+   so markieren Parks ihre Tables. terrainH enthaelt die Kicker-Hoehe bereits,
+   die Linie sitzt also von selbst auf der Lippe.
+   ========================================================================== */
+const KICKMARK_N = 5;
+const kickMarks = [];
+{
+  const kantenMat = new THREE.MeshLambertMaterial({ color: 0xff7a2a });
+  const stangenMat = new THREE.MeshLambertMaterial({ color: 0x27415e });
+  const wimpelMat = new THREE.MeshLambertMaterial({ color: 0xff7a2a, side: THREE.DoubleSide });
+  for (let i = 0; i < KICKMARK_N; i++) {
+    const g = new THREE.Group();
+    const kante = new THREE.Mesh(new THREE.BoxGeometry(1, 0.14, 0.34), kantenMat);
+    kante.position.y = 0.07; g.add(kante);
+    const seiten = [];
+    for (const sgn of [-1, 1]) {
+      const sg = new THREE.Group();
+      const stange = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.7, 6), stangenMat);
+      stange.position.y = 0.85; sg.add(stange);
+      const wimpel = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.5, 3), wimpelMat);
+      wimpel.rotation.z = Math.PI / 2 * sgn;
+      wimpel.position.set(sgn * 0.27, 1.5, 0); sg.add(wimpel);
+      g.add(sg); seiten.push(sg);
+    }
+    g.visible = false;
+    scene.add(g);
+    kickMarks.push({ obj: g, kante, seiten });
+  }
+}
+function updateKickMarks(rz) {
+  const d0 = -rz;
+  let n = 0;
+  for (const S of sections) {
+    if (!S.kickers || S.d1 < d0 - 20 || S.d0 > d0 + 260) continue;
+    for (const K of S.kickers) {
+      const dK = K.d + K.len;                  // die Absprungkante
+      if (dK < d0 - 15 || dK > d0 + 240 || n >= KICKMARK_N) continue;
+      const R = rowData(dK, _rowB);
+      const x = R.cx + K.u;
+      const slot = kickMarks[n++];
+      slot.obj.visible = true;
+      slot.obj.position.set(x, terrainH(x, -dK), -dK);
+      /* Linie knapp HINTER der Kante, sonst faehrt man beim Absprung optisch
+         durch sie hindurch. Breite = fahrbare Kickerbreite. */
+      const breit = Math.max(2.5, (K.w - 1.0) * 2);
+      slot.kante.scale.x = breit;
+      slot.kante.position.z = 0.4;
+      slot.seiten[0].position.set(-(K.w + 0.55), 0, 0);
+      slot.seiten[1].position.set(K.w + 0.55, 0, 0);
+      /* Dem Hang folgen, sonst ragt die Linie bergseitig in den Schnee */
+      const yB = terrainH(x, -(dK - 1.5)), yF = terrainH(x, -(dK + 1.5));
+      slot.obj.rotation.x = -Math.atan2(yB - yF, 3);
+    }
+  }
+  for (let i = n; i < KICKMARK_N; i++) kickMarks[i].obj.visible = false;
+}
+
+/* ==========================================================================
    FANGZAUN — steht an den Abbruchkanten, wie im Rennsport
    ========================================================================== */
 const fenceGeo = (() => {
@@ -5784,6 +5846,7 @@ function updateVisuals(dt) {
   updateSigns(rider.pos.z);
   updateRails(rider.pos.z);
   updateGates(rider.pos.z);
+  updateKickMarks(rider.pos.z);
   updateFences(rider.pos.z);
   updateTunnel(rider.pos.z, dt);
   /* In der Hoehle wird es dunkel — nur die Lichtloecher und Fackeln leuchten.
