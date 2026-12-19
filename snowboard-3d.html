@@ -6227,10 +6227,43 @@ function wastedAus() {
 /* Ein Stolperer statt eines Sturzes: Tempo weg, Yeti rueckt auf. Der zweite
    innerhalb des Zeitfensters bedeutet, dass er einen einholt. */
 function stumble() {
+  /* SCHONFRIST: direkt nach einem Stolperer ist man langsam und steht oft noch
+     vor demselben Hindernis — ein zweiter Treffer binnen 2.5 s war praktisch
+     unvermeidbar (Autopilot-Messung: Stolperer bei 262 m, Fang bei 264 m).
+     Der zweite Treffer in der Schonfrist kostet nur Tempo, erst danach gilt
+     das normale Fenster. */
+  if (State.stumbles > 0 && State.safeT > CONFIG.game.safeWindow - 2.5) {
+    rider.vel.multiplyScalar(0.80);
+    /* Auch hier unverwundbar stellen: ohne das feuert dasselbe Hindernis
+       JEDEN Frame erneut und die 0.8 je Aufruf druecken das Tempo binnen
+       einer Sekunde auf null (gemessen 10.4 -> 0.6 m/s bei 1 m Strecke). */
+    rider.schutzT = Math.max(rider.schutzT || 0, 1.2);
+    State.shake = Math.max(State.shake, 0.5);
+    Audio.impact(0.5);
+    return false;
+  }
   if (State.stumbles > 0) { caught(); return true; }
   State.stumbles = 1;
   State.safeT = CONFIG.game.safeWindow;
   rider.vel.multiplyScalar(0.45);
+  /* MINDESTTEMPO nach dem Stolperer. Die Strafe wirkte doppelt: das Fenster
+     zieht den Yeti auf chaseLagNear (0.75 s) heran, und wer schon langsam war,
+     fiel unter 6 m/s — dann ist 0.75 s * Tempo < catchDist (4.5 m) und der
+     Fang folgt AUTOMATISCH, ohne zweiten Fehler. Gemessen: Stolperer bei
+     9.3 m/s -> 4.2 m/s -> 2 s spaeter gefangen. Mit 8 m/s Boden bleibt der
+     Abstand knapp ueber der Fanggrenze: eng, aber zu ueberleben. */
+  const sp = Math.hypot(rider.vel.x, rider.vel.z);
+  if (sp > 0.01 && sp < 8) {
+    rider.vel.x *= 8 / sp;
+    rider.vel.z *= 8 / sp;
+  }
+  /* DURCH das Hindernis hindurch: der Fahrer steht nach dem Stolperer noch
+     davor oder darin, und ohne Unverwundbarkeit loest es sofort wieder aus —
+     der zweite Treffer kam gemessen 1 m nach dem ersten. 1.6 s bei
+     mindestens 8 m/s sind 13 m, das raeumt jede Stamm- und Kronenzone. So
+     stolpert man, rappelt sich auf und flieht weiter, statt im Hindernis
+     gefangen zu sein. */
+  rider.schutzT = Math.max(rider.schutzT || 0, 1.6);
   State.shake = 1;
   Audio.impact(0.8);
   showCombo('Gestolpert!');
